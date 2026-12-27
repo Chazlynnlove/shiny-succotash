@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #1e1e1e;
+  color: #cccccc;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Bar */
+.titlebar {
+  height: 38px;
+  background-color: #323233;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 1px solid #252526;
+  font-size: 13px;
+}
+
+.brand {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background-color: #3c3c3c;
+  color: #cccccc;
+  border: 1px solid #454545;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #505050;
+  color: #ffffff;
+}
+
+button.primary {
+  background-color: #0e639c;
+  border-color: #1177bb;
+  color: #ffffff;
+}
+
+button.primary:hover {
+  background-color: #1177bb;
+}
+
+/* Main Layout */
+.workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 210px;
+  background-color: #252526;
+  border-right: 1px solid #1e1e1e;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #bbbbbb;
+}
+
+.file-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.file-item {
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.file-item:hover {
+  background-color: #2a2d2e;
+}
+
+.file-item.active {
+  background-color: #37373d;
+  color: #ffffff;
+}
+
+.delete-file {
+  opacity: 0;
+  color: #888888;
+  font-size: 11px;
+  padding: 0 4px;
+}
+
+.file-item:hover .delete-file {
+  opacity: 1;
+}
+
+.delete-file:hover {
+  color: #f48771;
+}
+
+/* Editor Area */
+.editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tab-bar {
+  height: 35px;
+  background-color: #252526;
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.tab {
+  padding: 8px 14px;
+  font-size: 13px;
+  background-color: #2d2d2d;
+  border-right: 1px solid #1e1e1e;
+  cursor: pointer;
+  color: #969696;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-top: 1px solid #007acc;
+}
+
+.editor-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Live Preview Pane */
+.preview-pane {
+  width: 38%;
+  background-color: #ffffff;
+  border-left: 1px solid #333333;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-pane.hidden {
+  display: none;
+}
+
+.preview-header {
+  height: 35px;
+  background-color: #252526;
+  color: #bbbbbb;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#preview-frame {
+  flex: 1;
+  border: none;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* Status Bar */
+.statusbar {
+  height: 24px;
+  background-color: #007acc;
+  color: #ffffff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: #252526;
+  border: 1px solid #454545;
+  padding: 20px;
+  border-radius: 6px;
+  width: 380px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content h3 {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.modal-content p {
+  font-size: 12px;
+  color: #aaaaaa;
+  line-height: 1.4;
+}
+
+.modal-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.modal-content input {
+  background-color: #3c3c3c;
+  border: 1px solid #555555;
+  color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
