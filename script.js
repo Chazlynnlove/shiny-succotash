@@ -176,34 +176,7 @@ function updateHackatimeButton() {
   }
 }
 
-// Initialize Monaco Editor
-require.config({
-  paths: { vs: "https://cloudflare.com" }
-});
-
-require(["vs/editor/editor.main"], function () {
-  editor = monaco.editor.create(document.getElementById("editor-container"), {
-    value: files[activeFile],
-    language: getLanguage(activeFile),
-    theme: "vs-dark",
-    automaticLayout: true,
-    fontSize: 14,
-    minimap: { enabled: false }
-  });
-
-  editor.onDidChangeModelContent(() => {
-    files[activeFile] = editor.getValue();
-    saveFiles();
-    updatePreview();
-    sendHackatimeHeartbeat(false);
-  });
-
-  renderUI();
-  updatePreview();
-  updateHackatimeButton();
-});
-
-// UI Button Event Listeners
+// UI Button Event Listeners (attached immediately so buttons always work)
 document.getElementById("new-file-btn").onclick = () => {
   const name = prompt("Enter new file name (e.g., about.html or main.py):");
   if (!name) return;
@@ -258,3 +231,35 @@ document.getElementById("save-hackatime-btn").onclick = () => {
   modal.classList.add("hidden");
   sendHackatimeHeartbeat(true);
 };
+
+// Render UI immediately
+renderUI();
+updatePreview();
+updateHackatimeButton();
+
+// Initialize Monaco Editor with full CDN path
+if (typeof require !== "undefined") {
+  require.config({
+    paths: { vs: "https://cloudflare.com" }
+  });
+
+  require(["vs/editor/editor.main"], function () {
+    editor = monaco.editor.create(document.getElementById("editor-container"), {
+      value: files[activeFile],
+      language: getLanguage(activeFile),
+      theme: "vs-dark",
+      automaticLayout: true,
+      fontSize: 14,
+      minimap: { enabled: false }
+    });
+
+    editor.onDidChangeModelContent(() => {
+      files[activeFile] = editor.getValue();
+      saveFiles();
+      updatePreview();
+      sendHackatimeHeartbeat(false);
+    });
+  });
+} else {
+  document.getElementById("status-file").textContent = "Error: Monaco CDN blocked or failed to load";
+}
