@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cloud VS Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <span class="brand">⚡ WebCodespace</span>
+    <div class="titlebar-actions">
+      <button id="run-btn" title="Run Preview">▶ Preview</button>
+      <button id="download-btn" title="Download Current File">⬇ Export</button>
+      <button id="hackatime-btn" title="Configure Hackatime">⏱ Hackatime: Off</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- File Explorer Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>EXPLORER</span>
+        <button id="new-file-btn" title="New File">+ File</button>
+      </div>
+      <ul id="file-list" class="file-list"></ul>
+    </aside>
+
+    <!-- Monaco Editor Area -->
+    <main class="editor-area">
+      <div id="tab-bar" class="tab-bar"></div>
+      <div id="editor-container" class="editor-container"></div>
+    </main>
+
+    <!-- Live Output Preview -->
+    <section id="preview-pane" class="preview-pane">
+      <div class="preview-header">
+        <span>LIVE PREVIEW</span>
+        <button id="close-preview-btn">✕</button>
+      </div>
+      <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
+    </section>
+  </div>
+
+  <footer class="statusbar">
+    <span id="status-file">No file open</span>
+    <span id="status-hackatime">Hackatime: Not configured</span>
+  </footer>
+
+  <!-- Hackatime API Key Modal -->
+  <div id="hackatime-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Connect Hackatime</h3>
+      <p>Paste your API key from your Hackatime dashboard to log coding time automatically.</p>
+      <label>
+        API URL
+        <input type="text" id="api-url-input" value="https://hackclub.com" />
+      </label>
+      <label>
+        API Key
+        <input type="password" id="api-key-input" placeholder="Paste your Hackatime API key..." />
+      </label>
+      <label>
+        Project Name
+        <input type="text" id="project-input" value="web-codespace" />
+      </label>
+      <div class="modal-buttons">
+        <button id="save-hackatime-btn" class="primary">Save & Connect</button>
+        <button id="cancel-hackatime-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Monaco Editor from CDN -->
+  <script src="https://cloudflare.com"></script>
+  <script src="app.js"></script>
+</body>
+</html>
